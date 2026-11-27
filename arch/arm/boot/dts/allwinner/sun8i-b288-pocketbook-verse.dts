@@ -60,6 +60,22 @@
 	vcc-pd-supply = <&reg_dldo1>;
 };
 
+&usbphy {
+	status = "okay";
+};
+
+&usb_otg {
+	status = "okay";
+};
+
+&ehci0 {
+	status = "okay";
+};
+
+&ohci0 {
+	status = "okay";
+};
+
 &i2c0 {
 	status = "okay";
 

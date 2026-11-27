@@ -78,5 +78,8 @@
 #define CLK_MMC0_OUTPUT	70
 #define CLK_MMC1_SAMPLE	71
 #define CLK_MMC1_OUTPUT	72
+#define CLK_OSC_12M	73
+#define CLK_USB_PHY0	74
+#define CLK_USB_OHCI0	75
 
 #endif

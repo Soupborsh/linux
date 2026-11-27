@@ -5,6 +5,6 @@
 #include <dt-bindings/clock/sun8i-b288-ccu.h>
 #include <dt-bindings/reset/sun8i-b288-ccu.h>
 
-#define CLK_NUMBER		(CLK_MMC1_OUTPUT + 1)
+#define CLK_NUMBER		(CLK_USB_OHCI0 + 1)
 
 #endif /* _CCU_SUN8I_B288_H_ */

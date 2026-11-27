@@ -19,6 +19,7 @@ properties:
       - enum:
           - allwinner,sun20i-d1-usb-phy
           - allwinner,sun50i-a64-usb-phy
+          - allwinner,sun8i-b288-usb-phy
       - items:
           - enum:
               - allwinner,sun50i-a100-usb-phy
@@ -26,33 +27,39 @@ properties:
           - const: allwinner,sun20i-d1-usb-phy
 
   reg:
+    minItems: 2
     items:
       - description: PHY Control registers
       - description: PHY PMU0 registers
       - description: PHY PMU1 registers
 
   reg-names:
+    minItems: 2
     items:
       - const: phy_ctrl
       - const: pmu0
       - const: pmu1
 
   clocks:
+    minItems: 1
     items:
       - description: USB OTG PHY bus clock
       - description: USB Host 0 PHY bus clock
 
   clock-names:
+    minItems: 1
     items:
       - const: usb0_phy
       - const: usb1_phy
 
   resets:
+    minItems: 1
     items:
       - description: USB OTG reset
       - description: USB Host 1 Controller reset
 
   reset-names:
+    minItems: 1
     items:
       - const: usb0_reset
       - const: usb1_reset
@@ -83,6 +90,41 @@ required:
   - reg-names
   - resets
   - reset-names
+
+allOf:
+  - if:
+      properties:
+        compatible:
+          contains:
+            const: allwinner,sun8i-b288-usb-phy
+    then:
+      properties:
+        reg:
+          minItems: 2
+        reg-names:
+          minItems: 2
+        clocks:
+          minItems: 1
+        clock-names:
+          minItems: 1
+        resets:
+          minItems: 1
+        reset-names:
+          minItems: 1
+    else:
+      properties:
+        reg:
+          minItems: 3
+        reg-names:
+          minItems: 3
+        clocks:
+          minItems: 2
+        clock-names:
+          minItems: 2
+        resets:
+          minItems: 2
+        reset-names:
+          minItems: 2
 
 additionalProperties: false
 

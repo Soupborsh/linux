@@ -42,6 +42,9 @@ static struct clk_fixed_rate pll_24m_clk = {
 
 static const struct clk_hw *pll_24m_hws[] = { &pll_24m_clk.hw };
 
+/* USB OHCI runs off a fixed 12 MHz clock derived from the 24 MHz crystal. */
+static CLK_FIXED_FACTOR_FW_NAME(osc12m_clk, "osc12M", "hosc", 2, 1, 0);
+
 /*
  * PLL_CPU @ 0x000 -- N[12:8] K[5:4] M[1:0] P[17:16], gate 31, lock 28.
  * Identical to sun50i-a64.
@@ -463,6 +466,10 @@ static SUNXI_CCU_GATE_HWS(bus_usbehci0_clk, "bus-usbehci0", ahb1_hws,
 			  0x060, BIT(26), 0);
 static SUNXI_CCU_GATE_HWS(bus_usbotg_clk, "bus-usbotg", ahb1_hws,
 			  0x060, BIT(24), 0);
+static SUNXI_CCU_GATE(usb_phy0_clk, "usb-phy0", "osc24M",
+		      0x0cc, BIT(8), 0);
+static SUNXI_CCU_GATE(usb_ohci0_clk, "usb-ohci0", "osc12M",
+		      0x0cc, BIT(16), 0);
 static SUNXI_CCU_GATE_HWS(bus_de_clk, "bus-de", ahb1_hws,
 			  0x064, BIT(12), 0);
 static SUNXI_CCU_GATE_HWS(bus_ee_clk, "bus-ee", ahb1_hws,
@@ -599,6 +606,8 @@ static struct ccu_common *sun8i_b288_ccu_clks[] = {
 	&bus_usbohci0_clk.common,
 	&bus_usbehci0_clk.common,
 	&bus_usbotg_clk.common,
+	&usb_phy0_clk.common,
+	&usb_ohci0_clk.common,
 	&bus_de_clk.common,
 	&bus_ee_clk.common,
 	&bus_tcon0_clk.common,
@@ -696,6 +705,9 @@ static struct clk_hw_onecell_data sun8i_b288_hw_clks = {
 		[CLK_BUS_PIO]	= &bus_pio_clk.common.hw,
 		[CLK_BUS_GPADC]	= &bus_gpadc_clk.common.hw,
 		[CLK_BUS_KEYADC]	= &bus_keyadc_clk.common.hw,
+		[CLK_OSC_12M]	= &osc12m_clk.hw,
+		[CLK_USB_PHY0]	= &usb_phy0_clk.common.hw,
+		[CLK_USB_OHCI0]	= &usb_ohci0_clk.common.hw,
 	},
 	.num	= CLK_NUMBER,
 };

@@ -25,6 +25,7 @@ properties:
               - allwinner,sun7i-a20-ohci
               - allwinner,sun8i-a23-ohci
               - allwinner,sun8i-a83t-ohci
+              - allwinner,sun8i-b288-ohci
               - allwinner,sun8i-h3-ohci
               - allwinner,sun8i-r40-ohci
               - allwinner,sun8i-v3s-ohci
